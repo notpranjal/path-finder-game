@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-purple: #b537f2;
+  --color-neon-blue: #0ae2ff;
+  --color-neon-green: #39ff14;
+  --color-neon-pink: #ff00ff;
+  --color-neon-yellow: #fdf500;
+  --color-neon-red: #ff3333;
+  --color-dark-bg: #0b0c10;
+  --color-dark-panel: #1f2833;
+}
+
+:root {
+  --background: #0b0c10;
+  --foreground: #66fcf1;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.glass-panel {
+  background: rgba(31, 40, 51, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(10, 226, 255, 0.2);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Custom Scrollbar for Logs */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-panel);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-blue);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-purple);
+}
+
+.node {
+  transition: all 0.3s ease;
+}
+
+.node-wall {
+  background-color: var(--color-dark-panel);
+  border: 1px solid #45a29e;
+  box-shadow: inset 0 0 10px #45a29e;
+}
+
+.node-start {
+  background-color: var(--color-neon-green);
+  border-radius: 5px;
+  box-shadow: 0 0 15px var(--color-neon-green);
+  z-index: 20;
+}
+
+.node-finish {
+  background-color: var(--color-neon-red);
+  border-radius: 5px;
+  box-shadow: 0 0 15px var(--color-neon-red);
+  z-index: 20;
+}
+
+.node-player {
+  background-color: var(--color-neon-green);
+  border-radius: 5px;
+  box-shadow: 0 0 15px var(--color-neon-green);
+  z-index: 21;
+}
+
+.node-human-path {
+  background-color: rgba(57, 255, 20, 0.4);
+  box-shadow: 0 0 5px var(--color-neon-green);
+}
+
+@keyframes visitedAnimation {
+  0% { transform: scale(0.3); background-color: rgba(10, 226, 255, 0.75); border-radius: 100%; }
+  50% { background-color: rgba(181, 55, 242, 0.75); }
+  75% { transform: scale(1.2); background-color: rgba(255, 0, 255, 0.75); }
+  100% { transform: scale(1); background-color: rgba(10, 226, 255, 0.5); }
+}
+
+.node-visited {
+  animation-name: visitedAnimation;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-out;
+  animation-direction: alternate;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: running;
+  border: 1px solid var(--color-neon-blue);
+}
+
+@keyframes shortestPath {
+  0% { transform: scale(0.6); background-color: var(--color-neon-pink); }
+  50% { transform: scale(1.2); background-color: var(--color-neon-yellow); }
+  100% {
+    transform: scale(1);
+    background-color: var(--color-neon-yellow);
+    box-shadow: 0 0 10px var(--color-neon-yellow), 0 0 20px var(--color-neon-yellow);
+  }
+}
+
+.node-path {
+  animation-name: shortestPath;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-out;
+  animation-direction: alternate;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: running;
+}
